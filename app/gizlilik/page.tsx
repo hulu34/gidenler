@@ -10,11 +10,11 @@ export const metadata = {
    lib/auth.ts (Google girişi, oturum), lib/community/reviews.ts ("Ad S."), lib/kampanya/server.ts (günlük özet, 120 gün),
    lib/signals.ts, lib/oneri, lib/drafts.ts, lib/kampanya/client.ts (14 gün), /kurallar#kvkk (rezervasyon).
    Kod değişirse bu metin de değişmeli. Veri sorumlusunun resmî unvanı ve adresi şirket bilgileriyle tamamlanacak. */
-const UPDATED = "10 Kasım 2026";
+const UPDATED = "11 Aralık 2026";
 
 const SECTIONS: Array<[string, string, Array<React.ReactNode>]> = [
   ["sorumlu", "Veri sorumlusu", [
-    <>Bu sitedeki kişisel verilerin veri sorumlusu <b>Gidenler</b>&apos;dir. Resmî unvan ve adres bilgileri bu sayfaya eklenecektir; o zamana kadar kişisel verilerinle ilgili her başvuruyu <Link href="/hukuki-basvuru/" className="font-semibold text-ink underline decoration-line-2 underline-offset-4">Hukuki Başvuru</Link> sayfasından iletebilirsin.</>,
+    <>Bu bölümde Gidenler hizmeti kapsamındaki veri işleme faaliyetleri açıklanır. Veri sorumlusunun resmî kimliği ve doğrulanmış başvuru adresi henüz burada yayımlanmıyor. <Link href="/hukuki-basvuru/" className="font-semibold text-ink underline decoration-line-2 underline-offset-4">Hukuki başvuru</Link> sayfasındaki araç, başvuru metni hazırlar ama göndermez.</>,
   ]],
   ["hesap", "Google ile giriş", [
     <>Deneyim yayınlamak için Google hesabınla giriş yaparsın. Google bize yalnız <b>adını, e-posta adresini, profil fotoğrafını</b> ve hesabın için bir kimlik numarası iletir. Gidenler şifre almaz ve saklamaz; Google hesabındaki başka hiçbir veriye (kişiler, takvim, Drive vb.) erişmez.</>,
@@ -22,9 +22,13 @@ const SECTIONS: Array<[string, string, Array<React.ReactNode>]> = [
   ]],
   ["deneyim", "Yazdığın deneyimler", [
     <>Yayınladığın deneyimin metni, puanları ve ziyaret ayı <b>herkese açık</b> olarak ilgili mekân sayfasında görünür. Adın <b>&ldquo;Ad S.&rdquo;</b> biçiminde kısaltılır; e-posta adresin ve fotoğrafın deneyimde gösterilmez.</>,
-    <>Deneyimini istediğin zaman düzenleyebilir ya da silebilirsin. Kurallara aykırı içerik moderasyonla gizlenebilir; moderasyon kararları denetim kaydında tutulur.</>,
+    <>Deneyimini istediğin zaman düzenleyebilir ya da silebilirsin. Bir deneyimi yayımlarken veya güncellerken verdiğin yazar beyanının sürümü, gönderim veya düzenleme işleminin denetim kaydına eklenir. Bu beyan, kişisel veri işleme için açık rıza değildir. Kurallara aykırı içerik moderasyonla gizlenebilir; moderasyon kararları denetim kaydında tutulur.</>,
     <>Yayınlamadan önce yazdıkların <b>yalnız bu cihazda</b> taslak olarak saklanır (tarayıcı depolaması). Taslak sunucuya gönderilmez; Google girişinden dönüşte formu yeniden doldurmak için kullanılır.</>,
     <>Instagram gibi bir uygulamanın kendi tarayıcısındaysan (Google orada girişe izin vermez), taslağın ayrıca sayfa adresinin <b>&ldquo;#&rdquo; ile başlayan bölümüne</b> yazılır; böylece sayfayı Safari ya da Chrome&apos;da açtığında yazdıkların seninle gelir. Bu bölüm sunucuya gönderilmez. &ldquo;Bağlantıyı kopyala&rdquo; ile kopyaladığın bağlantı da taslağını içerir; <b>bu bağlantıyı başkasıyla paylaşma</b>. Yeni tarayıcıda açılınca, giriş yapmışsan önce o mekân için yayımlanmış bir deneyimin olup olmadığına bakılır; bu sırada taslak hiçbir yere yazılmaz. Ardından taslak o cihaza kaydedilir ve &ldquo;#&rdquo; bölümü adresten silinir; o cihazda aynı mekân için başka bir taslağın varsa hangisiyle devam edeceğini sen seçersin. Tarayıcı taslağı kaydetmeye izin vermezse metin yalnız ekranda durur ve &ldquo;#&rdquo; bölümü adreste kalır. O mekân için yayımlanmış deneyimini düzenliyorsan getirdiğin taslak düzenlemene uygulanmaz; ayrı bir ziyaret olarak yazmayı ya da bırakmayı sen seçersin.</>,
+  ]],
+  ["bildirim", "Yorumda kişisel veri veya hak ihlali", [
+    <>Bir deneyimde sana veya başkasına ait telefon, kimlik bilgisi, özel adres ya da benzer kişisel bilgi görürsen, hesabına giriş yapıp deneyim kartındaki &ldquo;Bildir&rdquo; seçeneğini kullanabilirsin. Bildirilen deneyimin kimliği, bildiren hesabın kimliği, seçilen gerekçe ve varsa kısa açıklama, moderasyon için kaydedilir. Bu bildirim kamuya açık yorum olarak görünmez.</>,
+    <>Bildirime gereksiz kimlik bilgisi veya belgenin tamamını ekleme. <Link href="/hukuki-basvuru/" className="font-semibold text-ink underline decoration-line-2 underline-offset-4">Hukuki başvuru</Link> sayfasındaki ayrı taslak aracının alanlarına girilen bilgiler Gidenler&apos;e gönderilmez.</>,
   ]],
   ["oneri", "Mekân önerisi", [
     <>Listede olmayan bir mekânı önerirken yazdığın <b>mekân adı, ilçe ve konum notu</b> yönetici kuyruğuna kaydedilir. Giriş yaptıysan öneri hesabınla ilişkilendirilir. Öneriler yayımlanmaz; yalnız ekip tarafından incelenir. Konum notuna kişisel bilgi, telefon veya bağlantı yazılamaz.</>,
@@ -48,7 +52,7 @@ const SECTIONS: Array<[string, string, Array<React.ReactNode>]> = [
   ]],
   ["haklar", "Hakların", [
     <>6698 sayılı Kişisel Verilerin Korunması Kanunu&apos;nun 11. maddesi uyarınca; verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltilmesini veya silinmesini isteme, itiraz etme ve zararın giderilmesini talep etme haklarına sahipsin.</>,
-    <>Hesabının ve deneyimlerinin silinmesi dahil her talep için <Link href="/hukuki-basvuru/" className="font-semibold text-ink underline decoration-line-2 underline-offset-4">Hukuki Başvuru</Link> sayfasını kullanabilirsin.</>,
+    <>Deneyimini hesabına giriş yaparak düzenleyebilir veya silebilirsin. Profilinde &ldquo;Hesabımı kapatmak istiyorum&rdquo; seçeneği görünüyorsa hesabını oradan kapatabilirsin. Diğer haklarına ilişkin metni <Link href="/hukuki-basvuru/" className="font-semibold text-ink underline decoration-line-2 underline-offset-4">Hukuki başvuru</Link> sayfasında hazırlayabilirsin; araç başvuruyu iletmez.</>,
   ]],
 ];
 
@@ -58,7 +62,7 @@ export default function PrivacyPage() {
       <header className="flex flex-col gap-3 pt-10 sm:pt-14">
         <p className="label">Gizlilik</p>
         <h1 className="max-w-[18ch] text-[clamp(2rem,6.5vw,3.4rem)] font-extrabold leading-[0.98] tracking-[-0.045em]">Az veri. Açık amaç.</h1>
-        <p className="max-w-[62ch] text-[15px] leading-relaxed text-ink-2">Gidenler&apos;in çalışması için gereken kadar kişisel veri işleriz. Bu sayfa neyi, neden ve ne kadar süre tuttuğumuzu sade bir dille anlatır. Bu metin aynı zamanda KVKK kapsamındaki aydınlatma metnimizdir.</p>
+        <p className="max-w-[62ch] text-[15px] leading-relaxed text-ink-2">Gidenler&apos;in çalışması için gereken kadar kişisel veri işleriz. Bu sayfa neyi, neden ve ne kadar süre tuttuğumuzu sade bir dille anlatır. Ayrıca KVKK kapsamındaki haklarını ve mevcut başvuru seçeneklerini açıklar.</p>
         <p className="text-[12px] text-ink-3">Son güncelleme: {UPDATED}</p>
       </header>
 

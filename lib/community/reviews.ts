@@ -34,6 +34,7 @@ export interface ReviewInput {
   ratings: Record<string, number>;     // boyut anahtarı → 1–10
   returnIntent: (typeof RETURN_INTENTS)[number];
   disclosure: Disclosure;
+  authorAcknowledgment?: string;       // yalnız doğrulanmış yayın/düzenleme isteğinden
 }
 export interface PlaceRules { dimensions: string[]; regulated: boolean }
 
@@ -138,7 +139,7 @@ export async function createReview(db: Db, author: { id: string; kind?: string |
     return winner ? replayOrExists(winner) : { ok: false, error: "exists", id };
   }
   if (status === "pending") await db.insert(moderationQueue).values({ id: uuidv7(), kind: "review_spam", refTable: "reviews", refId: id, reason: "Aynı metin başka mekânda da yazılmış" });
-  await audit(db, `user:${author.id}`, "review_create", id, { place: slug, status });
+  await audit(db, `user:${author.id}`, "review_create", id, { place: slug, status, ...(i.authorAcknowledgment ? { authorAcknowledgment: i.authorAcknowledgment } : {}) });
   return { ok: true, id, status };
 }
 
@@ -158,7 +159,7 @@ export async function updateReview(db: Db, author: { id: string; kind?: string |
   const visitNo = visitedOn > r.visitedOn ? r.visitNo + 1 : r.visitNo;
   const status = r.status === "pending" || (await looksDuplicated(db, author.id, r.placeId, body)) ? "pending" : "published";
   /* Önceki sürüm moderasyon izi için saklanır (puana girmez). */
-  await audit(db, `user:${author.id}`, "review_edit", id, { before: { body: r.body, overall: r.overall, ratings: r.ratings, visitedOn: r.visitedOn, returnIntent: r.returnIntent, disclosure: r.disclosure } });
+  await audit(db, `user:${author.id}`, "review_edit", id, { ...(i.authorAcknowledgment ? { authorAcknowledgment: i.authorAcknowledgment } : {}), before: { body: r.body, overall: r.overall, ratings: r.ratings, visitedOn: r.visitedOn, returnIntent: r.returnIntent, disclosure: r.disclosure } });
   await db.update(reviews).set({ body, visitedOn, visitNo, overall: i.overall ?? 0, ratings: i.ratings, returnIntent: i.returnIntent, disclosure: i.disclosure,
     trust: trustOf(i.disclosure, author.kind ?? "user"), status, updatedAt: now }).where(and(eq(reviews.id, id), eq(reviews.userId, author.id)));
   return { ok: true, id, status };

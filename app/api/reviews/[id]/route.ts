@@ -6,7 +6,7 @@ import { NextResponse } from "next/server";
 import { and, eq } from "drizzle-orm";
 import { deleteReview, updateReview } from "@/lib/community/reviews";
 import { rulesFor } from "@/lib/community/reviewRules";
-import { H, ReviewBody, fail, guard, refresh } from "@/lib/community/reviewApi";
+import { H, ReviewPublicationBody, fail, guard, refresh, reviewAuthorAckError } from "@/lib/community/reviewApi";
 import { places, reviews } from "@/lib/db/schema";
 
 /* PATCH /api/reviews/:id — kendi deneyimini düzenle · DELETE — kendi deneyimini sil (kamudan kalkar). */
@@ -28,7 +28,9 @@ export async function PATCH(req: Request, { params }: Ctx) {
   if (g instanceof NextResponse) return g;
   let raw: unknown;
   try { raw = await req.json(); } catch { return NextResponse.json({ error: "invalid_json" }, { status: 400, headers: H }); }
-  const p = ReviewBody.safeParse(raw);
+  const acknowledgmentError = reviewAuthorAckError(raw);
+  if (acknowledgmentError) return acknowledgmentError;
+  const p = ReviewPublicationBody.safeParse(raw);
   if (!p.success) return NextResponse.json({ error: "invalid_body", message: "Form eksik ya da hatalı." }, { status: 400, headers: H });
   const slug = await slugOfOwn(g.db, g.user.id, id);
   const rules = slug ? rulesFor(slug) : null;

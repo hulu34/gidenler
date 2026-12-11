@@ -8,7 +8,7 @@ export const metadata = {
 
 /* KULLANIM KOŞULLARI — sitenin gerçek işleyişiyle uyumlu, sade koşullar. Topluluk kuralları /kurallar/'da,
    kişisel veriler /gizlilik/'te. Şirket unvanı ve uyuşmazlık maddesi hukuk danışmanıyla tamamlanacak. */
-const UPDATED = "10 Kasım 2026";
+const UPDATED = "11 Aralık 2026";
 
 const TERMS: Array<[string, React.ReactNode]> = [
   ["Hizmet", <>Gidenler, İstanbul&apos;daki mekânları keşfetmeye ve gerçek deneyimleri paylaşmaya yarayan ücretsiz bir rehberdir. Site geliştirilmeye devam eder; özellikler önceden haber verilmeden değişebilir.</>],
@@ -16,9 +16,11 @@ const TERMS: Array<[string, React.ReactNode]> = [
   ["Deneyimlerin", <>Yazdığın deneyim sana aittir. Yayınladığında, Gidenler&apos;e bu içeriği sitede ve Gidenler&apos;in tanıtımında göstermek için ücretsiz, münhasır olmayan bir kullanım izni vermiş olursun. Deneyimini sildiğinde sitede gösterilmesi sona erer.</>],
   ["Kurallar", <>Deneyimlerin <Link href="/kurallar/" className="font-semibold text-ink underline decoration-line-2 underline-offset-4">topluluk kurallarına</Link> uymalıdır: yaşadığını yaz, kişilere saldırma, çıkar ilişkini açıkla. Kurallara aykırı içerik gizlenebilir, hesap kısıtlanabilir.</>],
   ["Puanlar", <>Gidenler puanı (10 üzerinden) yalnız Gidenler&apos;e yazılan deneyimlerden hesaplanır ve en az beş farklı kişi deneyim yazınca gösterilir. Mekân sayfalarında görünen Google puanı (5 üzerinden) Google&apos;a aittir ve Gidenler puanına katılmaz. Puanlar bir görüş özetidir; kesin bir kalite garantisi değildir.</>],
-  ["Mekân bilgileri", <>Adres, çalışma saati, telefon ve bağlantılar açık kaynaklardan ve işletmelerden derlenir; değişmiş olabilir. Gitmeden önce işletmeyle doğrulamanı öneririz. Hatalı bir bilgiyi <Link href="/hukuki-basvuru/" className="font-semibold text-ink underline decoration-line-2 underline-offset-4">bize bildirebilirsin</Link>.</>],
+  ["Mekân bilgileri", <>Adres, çalışma saati, telefon ve bağlantılar açık kaynaklardan ve işletmelerden derlenir; değişmiş olabilir. Gitmeden önce işletmeyle doğrulamanı öneririz. Hukuki nitelikte bir talep için <Link href="/hukuki-basvuru/" className="font-semibold text-ink underline decoration-line-2 underline-offset-4">başvuru bilgilerine</Link> bakabilirsin.</>],
   ["İşletmeler", <>İşletmeler puan satın alamaz, deneyim sildiremez ve sıralamayı ücret karşılığı değiştiremez. Ücretli bir görünürlük olursa açıkça &ldquo;sponsorlu&rdquo; diye işaretlenir.</>],
-  ["Sorumluluk", <>Deneyimler kullanıcıların kişisel görüşüdür; Gidenler bu görüşleri doğrulamış sayılmaz. Gidenler, mekânlarda yaşanan hizmetten ya da üçüncü taraf bağlantılarından (rezervasyon, harita, menü) sorumlu değildir.</>],
+  ["Kullanıcı içeriği ve sorumluluk", <>Yorum, puan ve deneyim, yazan kişinin kendi anlatımı ve görüşüdür. Paylaştığın içeriğin ve kullandığın görselin hukuka ve topluluk kurallarına uygunluğundan gönderiyi yapan olarak sen sorumlusun. Gidenler&apos;de yayımlanması, içeriğin Gidenler tarafından yazıldığı, benimsendiği veya içindeki iddiaların doğrulandığı anlamına gelmez.</>],
+  ["Bildirim ve inceleme", <>Bir deneyimde hak ihlali veya kişisel bilgi görürsen hesabınla giriş yapıp karttaki &ldquo;Bildir&rdquo; seçeneğini kullanabilirsin. Gidenler bildirimleri değerlendirebilir; gerektiğinde içeriği gizleyebilir, kaldırabilir veya erişimini kısıtlayabilir. Resmî talepleri hazırlama bilgileri <Link href="/hukuki-basvuru/" className="font-semibold text-ink underline decoration-line-2 underline-offset-4">Hukuki başvuru</Link> sayfasındadır. Bu koşullar Gidenler&apos;in kendi işlemlerinden veya uygulanabilir mevzuattan doğan yükümlülüklerini sınırlamaz.</>],
+  ["Üçüncü taraf hizmetleri", <>Harici rezervasyon, harita veya menü bağlantıları ilgili sağlayıcının hizmetini açar. İlgili işletmenin hizmetini satın almadan veya adrese gitmeden önce bilgileri sağlayıcıyla doğrulamanı öneririz.</>],
   ["Kişisel veriler", <>Hangi verileri neden işlediğimiz <Link href="/gizlilik/" className="font-semibold text-ink underline decoration-line-2 underline-offset-4">Gizlilik</Link> sayfasında anlatılır.</>],
 ];
 

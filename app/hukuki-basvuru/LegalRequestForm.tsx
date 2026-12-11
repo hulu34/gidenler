@@ -14,13 +14,15 @@ export function LegalRequestForm() {
   const [out, setOut] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setF({ ...f, [k]: e.target.value });
-  const ready = f.name.trim() && f.contact.trim() && f.url.trim() && f.reason.trim();
+  const requiresUrl = f.type !== "Mahremiyet / kişisel veri";
+  const ready = f.name.trim() && f.contact.trim() && (!requiresUrl || f.url.trim()) && f.reason.trim();
 
   function prepare(e: React.FormEvent) {
     e.preventDefault();
+    if (!ready) return;
     const lines = [
       `GİDENLER HUKUKİ BAŞVURU`, `Tür: ${f.type}`, `Ad / kurum: ${f.name}`, `İletişim: ${f.contact}`,
-      f.authority ? `Temsil yetkisi: ${f.authority}` : null, `İlgili URL: ${f.url}`,
+      f.authority ? `Temsil yetkisi: ${f.authority}` : null, f.url.trim() ? `İlgili URL: ${f.url}` : null,
       f.content ? `İlgili içerik: ${f.content}` : null, `Gerekçe: ${f.reason}`,
       f.docs ? `Destekleyici belge / karar: ${f.docs}` : null, f.action ? `Talep edilen işlem: ${f.action}` : null,
     ].filter(Boolean);
@@ -40,7 +42,7 @@ export function LegalRequestForm() {
         <label className="flex flex-col gap-1 text-[12px] font-semibold uppercase tracking-[0.1em] text-ink-3">İletişim bilgisi *<input value={f.contact} onChange={set("contact")} className={inp + " font-normal normal-case tracking-normal text-ink"} autoComplete="off" placeholder="e-posta ya da telefon" /></label>
       </div>
       <label className="flex flex-col gap-1 text-[12px] font-semibold uppercase tracking-[0.1em] text-ink-3">Temsil yetkisi (varsa)<input value={f.authority} onChange={set("authority")} className={inp + " font-normal normal-case tracking-normal text-ink"} placeholder="vekâlet, yetki belgesi, işletme sahipliği…" /></label>
-      <label className="flex flex-col gap-1 text-[12px] font-semibold uppercase tracking-[0.1em] text-ink-3">İlgili Gidenler URL&apos;si *<input value={f.url} onChange={set("url")} className={inp + " font-normal normal-case tracking-normal text-ink"} placeholder="gidenler.com/mekan/…" /></label>
+      <label className="flex flex-col gap-1 text-[12px] font-semibold uppercase tracking-[0.1em] text-ink-3">İlgili Gidenler URL&apos;si {requiresUrl && "*"}<input required={requiresUrl} value={f.url} onChange={set("url")} className={inp + " font-normal normal-case tracking-normal text-ink"} placeholder="gidenler.com/mekan/…" /></label>
       <label className="flex flex-col gap-1 text-[12px] font-semibold uppercase tracking-[0.1em] text-ink-3">İlgili içerik<textarea value={f.content} onChange={set("content")} rows={2} className="w-full border-b-2 border-line-2 bg-transparent text-[14.5px] font-normal normal-case tracking-normal text-ink outline-none focus:border-accent" placeholder="hangi deneyim / cümle / bölüm" /></label>
       <label className="flex flex-col gap-1 text-[12px] font-semibold uppercase tracking-[0.1em] text-ink-3">Talebin gerekçesi *<textarea value={f.reason} onChange={set("reason")} rows={3} className="w-full border-b-2 border-line-2 bg-transparent text-[14.5px] font-normal normal-case tracking-normal text-ink outline-none focus:border-accent" /></label>
       <div className="grid gap-5 sm:grid-cols-2">
@@ -49,7 +51,7 @@ export function LegalRequestForm() {
       </div>
       <div className="flex flex-wrap items-center gap-3 border-t border-line pt-4">
         <button type="submit" disabled={!ready} className="h-10 rounded-[3px] bg-accent px-4 text-[14px] font-semibold text-on-accent disabled:opacity-40">Başvuru metnini hazırla</button>
-        <span className="text-[12.5px] text-ink-3">* zorunlu. Prototipte gönderim kanalı yoktur; hazırlanan metni saklayıp yayın sonrası kanaldan iletirsiniz.</span>
+        <span className="text-[12.5px] text-ink-3">* zorunlu. Bu araç göndermez; metni yalnız bu ekranda hazırlar. Buraya kimlik numarası veya belge yazmayın.</span>
       </div>
       {out && (
         <div className="flex flex-col gap-2 border-l-2 border-line pl-4" role="status">

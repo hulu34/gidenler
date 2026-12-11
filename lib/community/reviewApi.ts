@@ -11,6 +11,7 @@ import { eq } from "drizzle-orm";
 import { places } from "@/lib/db/schema";
 import { recomputePlace } from "@/lib/score/compute";
 import { scoreTags } from "@/lib/live";
+import { hasReviewAuthorAck, REVIEW_AUTHOR_ACK_REQUIRED, REVIEW_AUTHOR_ACK_VERSION } from "./reviewAuthorAck";
 export { reviewsTag };
 
 /* Deneyim API'lerinin ortak parçaları: oturum, köken, hız sınırı, gövde şeması, hata metinleri, önbellek. */
@@ -23,6 +24,11 @@ export const ReviewBody = z.object({
   returnIntent: z.enum(RETURN_INTENTS),
   disclosure: z.enum(DISCLOSURES),
 }).strict();
+
+export const ReviewPublicationBody = ReviewBody.extend({ authorAcknowledgment: z.literal(REVIEW_AUTHOR_ACK_VERSION) }).strict();
+export const reviewAuthorAckError = (raw: unknown): NextResponse | null => hasReviewAuthorAck(raw)
+  ? null
+  : NextResponse.json({ error: "author_acknowledgment_required", message: REVIEW_AUTHOR_ACK_REQUIRED }, { status: 400, headers: H });
 
 export const MESSAGES: Record<ReviewError, string> = {
   body_short: "En az bir paragraf yaz (40 karakter).", body_long: "Metin çok uzun (en çok 5.000 karakter).",

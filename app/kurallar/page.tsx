@@ -4,6 +4,7 @@ export const metadata = { title: "Kurallar", alternates: { canonical: "/kurallar
 
 const RULES: Array<[string, string]> = [
   ["Gerçek deneyim", "Yaşamadığın bir deneyimi yaşamış gibi yazma. \"Gittim\" demek bile bir sinyaldir; doğrulanmış ziyaret daha ağır sayılır."],
+  ["Yazdığın sana aittir", "Yazdığın deneyim ve puan senin görüşündür; Gidenler’in görüşü veya doğrulaması değildir. Başka birinin içeriğini izinsiz kullanma; yazdıklarının ve paylaştığın görsellerin kurallara uygunluğundan sen sorumlusun."],
   ["Spesifik ol", "\"Berbat.\" bir deneyim değildir. Ne sipariş ettin, ne oldu, ne zaman? Somut ayrıntı hem okuyana hem puana yarar."],
   ["Kişiye saldırma", "Hakaret, tehdit, taciz, nefret söylemi ve kişisel bilgi ifşası yasaktır. Mekânı eleştir; garsonun adını yazma."],
   ["Çıkar ilişkini açıkla", "Ücretsiz ürün, davet, sponsorluk ya da ticari ilişki varsa deneyimin başında beyan et. Beyan etmek deneyimi silmez; ağırlığını düşürür. Beyan etmemek hesap kısıtına yol açar."],
@@ -38,11 +39,11 @@ export default function RulesPage() {
       <section className="mt-12 grid gap-x-14 gap-y-8 border-t-2 border-line-strong pt-7 lg:grid-cols-2" aria-label="Moderasyon ve itiraz">
         <div>
           <h2 className="text-[13px] font-bold uppercase tracking-[0.2em]">Moderasyon</h2>
-          <p className="mt-3 text-[14.5px] leading-relaxed text-ink-2">Kural ihlali bildirilen içerik incelenir. Sonuç, içeriğin kalması, sınırlanması (ağırlığının düşürülmesi ya da işaretlenmesi), kaldırılması veya hesabın kısıtlanması olabilir. Bildirimler, deneyim kartındaki &ldquo;bildir&rdquo; ile yapılır; inceleme sırası ve süresi için kesin bir taahhüt verilmez.</p>
+          <p className="mt-3 text-[14.5px] leading-relaxed text-ink-2">Kural ihlali bildirilen içerik incelenir. Sonuç, içeriğin kalması, sınırlanması (ağırlığının düşürülmesi ya da işaretlenmesi), kaldırılması veya hesabın kısıtlanması olabilir. Hesabına giriş yaptıktan sonra deneyim kartındaki &ldquo;Bildir&rdquo; seçeneğini kullan. Kişisel veri gördüysen uygun nedeni seç ve gereksiz kişisel bilgi ekleme.</p>
         </div>
         <div>
           <h2 className="text-[13px] font-bold uppercase tracking-[0.2em]">İtiraz</h2>
-          <p className="mt-3 text-[14.5px] leading-relaxed text-ink-2">Bir moderasyon kararına itiraz edebilirsin; itirazda kararın hangi kurala dayandığını ve neden hatalı olduğunu düşündüğünü yaz. Kişilik hakkı, mahremiyet, fikri mülkiyet gibi hukuki talepler için <Link href="/hukuki-basvuru/" className="font-semibold text-ink underline decoration-line-2 underline-offset-4">Hukuki Başvuru</Link> sayfasını kullan.</p>
+          <p className="mt-3 text-[14.5px] leading-relaxed text-ink-2">Bir moderasyon kararına itiraz edebilirsin; itirazda kararın hangi kurala dayandığını ve neden hatalı olduğunu düşündüğünü yaz. Kişilik hakkı, mahremiyet, fikri mülkiyet gibi hukuki talepler için <Link href="/hukuki-basvuru/" className="font-semibold text-ink underline decoration-line-2 underline-offset-4">Hukuki Başvuru</Link> sayfasında başvuru metni hazırlayabilirsin. Bu araç talebi göndermez.</p>
         </div>
       </section>
 

@@ -8,6 +8,7 @@ import { retryAccountStatus, useAccountStatus } from "@/lib/community/accountSta
 import { signInWithGoogle } from "@/lib/community/signin";
 import { authErrorMessage } from "@/lib/community/authErrors";
 import { deleteDraft, loadDraft, saveDraft, visitMonths } from "@/lib/drafts";
+import { REVIEW_AUTHOR_ACK_REQUIRED, REVIEW_AUTHOR_ACK_VERSION } from "@/lib/community/reviewAuthorAck";
 import { captureCampaign, flowCode, track } from "@/lib/kampanya/client";
 import { HANDOFF_MAX, decodeHandoff, encodeHandoff, handoffPlan, sameDraft, type DraftLike } from "@/lib/inapp";
 import { InAppNotice, useInApp } from "@/components/deneyim/InAppNotice";
@@ -60,10 +61,12 @@ export function WriteForm({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [authorAcknowledged, setAuthorAcknowledged] = useState(false);
   const photos = usePhotoPicks();
   const [savedId, setSavedId] = useState<string | null>(null);
   const account = useAccountStatus();
   const canPublish = isReal && account === "in";
+  useEffect(() => { setAuthorAcknowledged(false); }, [entitySlug, mine?.id, canPublish]);
   const [restored, setRestored] = useState<string | null>(null);
   /* Ay listesi tarayıcıda, bugünün tarihinden kurulur (sayfa önceden derlendiği için sunucuda kurulursa eskir). */
   const [months, setMonths] = useState<Array<[string, string]>>([]);
@@ -194,6 +197,7 @@ export function WriteForm({
   /* aynı mekâna başka bir ziyaret: yayımlanmış deneyim düzenlenmez, ayrı deneyim açılır (yazılmamış bir ay seçilir).
      d verilirse (bekleyen gelen taslak) form onunla başlar. */
   const newVisit = (d?: DraftLike) => {
+    setAuthorAcknowledged(false);
     const used = new Set(prevVisits.map((v) => v.visitedOn.slice(0, 7))); const ms = visitMonths();
     const free = (ms.find(([k]) => !used.has(k)) ?? ms[0])[0];
     setMine(null); setError(null); setHeld(null); setMonths(ms);
@@ -266,11 +270,13 @@ export function WriteForm({
     return () => { alive = false; };
   }, [canPublish, entitySlug, mineTry]);
 
-  const payload = () => ({ body, visitMonth: month, overall: regulated ? null : overall, ratings: regulated ? {} : ratings, returnIntent: ret, disclosure: rel });
+  const payload = () => ({ body, visitMonth: month, overall: regulated ? null : overall, ratings: regulated ? {} : ratings, returnIntent: ret, disclosure: rel, authorAcknowledgment: REVIEW_AUTHOR_ACK_VERSION });
   const edit = <T,>(set: (v: T) => void) => (v: T) => { set(v); setTouched(true); };
   const keepDraft = () => saveDraft(entitySlug, { body, month, ratings, returnIntent: ret, relationship: rel, overall });
 
   async function publish() {
+    if (!canPublish || !authorAcknowledged) { setError(REVIEW_AUTHOR_ACK_REQUIRED); return; }
+    setAuthorAcknowledged(false);
     setBusy(true); setError(null);
     track("gonderim", code);
     const url = mine ? `${BASE}/api/reviews/${mine.id}/` : `${BASE}/api/reviews/`;
@@ -659,9 +665,21 @@ export function WriteForm({
       <div className="sticky bottom-0 mt-12 flex flex-col gap-2 border-t-2 border-line-strong bg-paper/95 py-4 backdrop-blur-sm">
         {error && <p role="alert" className="text-[13px] font-semibold text-neg-ink">{error}</p>}
         {photos.picks.length > 0 && !photos.rights && <p className="text-[12.5px] text-ink-2">Yayınlamadan önce fotoğraflar için hak beyanını seç ya da fotoğrafları kaldır.</p>}
+        {canPublish && <div className="flex flex-col gap-1 text-[13px] text-ink-2">
+          <label className="flex items-start gap-2">
+            <input type="checkbox" checked={authorAcknowledged} disabled={busy} onChange={(e) => setAuthorAcknowledged(e.target.checked)}
+              aria-describedby="yazar-beyani-baglantilar" data-review-author-ack className="mt-0.5 h-4 w-4 shrink-0 accent-accent" />
+            <span>Bu deneyim ve puanın kendi görüşüm olduğunu, paylaştığım içerikten sorumlu olduğumu ve topluluk kurallarına uyduğumu onaylıyorum.</span>
+          </label>
+          <p id="yazar-beyani-baglantilar" className="pl-6 text-[12px]">
+            <Link href="/kurallar/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Topluluk kuralları</Link>
+            {" · "}<Link href="/kullanim-kosullari/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Kullanım koşulları</Link>
+            {" · "}<Link href="/gizlilik/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Gizlilik bilgileri</Link> (ayrı bilgilendirme)
+          </p>
+        </div>}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           {canPublish ? (
-            <Button variant="primary" disabled={!canSend} onClick={publish}>{busy ? "Gönderiliyor…" : mine ? "Değişiklikleri kaydet" : "Deneyimi yayınla"}</Button>
+            <Button variant="primary" disabled={!canSend || !authorAcknowledged} onClick={publish}>{busy ? "Gönderiliyor…" : mine ? "Değişiklikleri kaydet" : "Deneyimi yayınla"}</Button>
           ) : isReal && account === "anon" && inApp ? (
             <button type="button" data-uygulama-ici-alt onClick={() => document.getElementById("tarayicida-ac")?.scrollIntoView({ behavior: "smooth", block: "center" })} className="inline-flex min-h-11 items-center rounded-[10px] bg-ink px-4 text-[14px] font-bold text-paper">Yayınlamak için tarayıcıda aç ↑</button>
           ) : isReal && account === "anon" ? (
@@ -682,6 +700,7 @@ export function WriteForm({
           <p className="text-[12px] text-ink-3">
             {!canSend && !busy
               ? `En az bir paragraf yaz${regulated ? "" : ", genel puanı seç"} ve tekrar gitme sorusunu yanıtla.`
+              : canPublish && !authorAcknowledged ? REVIEW_AUTHOR_ACK_REQUIRED
               : canPublish ? "Yayınladıktan sonra profilinden düzenleyip silebilirsin." : isReal && account === "anon" ? "Girişten sonra bu sayfaya dönersin; taslağın seni bekler." : "Taslak yalnız bu tarayıcıda durur."}
           </p>
         </div>
